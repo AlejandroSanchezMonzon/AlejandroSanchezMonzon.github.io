@@ -1,11 +1,20 @@
 ---
 import GitHub from "@/icons/GitHub.astro"
+import TechnologyIcon from "@/icons/TechnologyIcon.astro"
 import Section from "../Section.astro"
 
-import { projects } from "@cv"
+import { copy, type Language, type Portfolio } from "@/portfolio"
+
+interface Props {
+  projects: Portfolio["projects"]
+  language: Language
+}
+
+const { projects, language } = Astro.props
+const text = copy[language]
 ---
 
-<Section title="Proyectos">
+<Section title={text.projects}>
   <ul>
     {
       projects.map(
@@ -15,16 +24,18 @@ import { projects } from "@cv"
               <article>
                 <header>
                   <h3>
-                    <a href={url} target="_blank" title={`Ver el proyecto ${name}`}>
+                    <a href={url} target="_blank" rel="noopener noreferrer" title={text.project(name)}>
                       {name}
                     </a>
                     {isActive && <span>•</span>}
-                    {github && (
+                    {github && github !== url && (
                       <a
                         class="github-code-link"
                         href={github}
                         target="_blank"
-                        title={`Ver código fuente del proyecto ${name}`}
+                        rel="noopener noreferrer"
+                        aria-label={text.source(name)}
+                        title={text.source(name)}
                       >
                         <GitHub />
                       </a>
@@ -33,9 +44,9 @@ import { projects } from "@cv"
                   <p>{description}</p>
                 </header>
                 <footer>
-                  {highlights.map((highlight) => {
-                    return <span>{highlight}</span>
-                  })}
+                  {highlights.map((highlight) => (
+                    <span><TechnologyIcon name={highlight} /> {highlight}</span>
+                  ))}
                 </footer>
               </article>
             </li>
@@ -49,14 +60,14 @@ import { projects } from "@cv"
 <style>
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
     margin-inline: -16px;
   }
 
   article {
     border-radius: 8px;
-    border: 1px solid #f2f2f2;
+    border: 1px solid var(--border-subtle);
     gap: 16px;
     display: flex;
     flex-direction: column;
@@ -73,7 +84,7 @@ import { projects } from "@cv"
   }
 
   article a {
-    color: #111;
+    color: var(--text);
   }
 
   article a:hover {
@@ -101,13 +112,21 @@ import { projects } from "@cv"
     font-size: 0.6rem;
   }
 
-  footer span {
+  footer > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     border-radius: 6px;
-    background: #eee;
-    color: #444;
+    background: var(--chip);
+    color: var(--secondary);
     font-size: 0.6rem;
     font-weight: 500;
     padding: 0.2rem 0.6rem;
+  }
+
+  footer span :global(svg) {
+    width: 12px;
+    height: 12px;
   }
 
   .github-code-link {
@@ -133,8 +152,14 @@ import { projects } from "@cv"
 
     article {
       border: none;
-      box-shadow: 0 1px 1px #f2f2f2;
+      box-shadow: 0 1px 1px var(--border-subtle);
       padding: 0 0 16px 0;
+    }
+  }
+
+  @media (width <= 480px) {
+    ul {
+      grid-template-columns: 1fr;
     }
   }
 

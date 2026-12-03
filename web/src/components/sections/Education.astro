@@ -1,16 +1,24 @@
 ---
 import Section from "../Section.astro"
 
-import { education } from "@cv"
+import { copy, type Language, type Portfolio } from "@/portfolio"
+
+interface Props {
+  education: Portfolio["education"]
+  language: Language
+}
+
+const { education, language } = Astro.props
+const text = copy[language]
 ---
 
-<Section title="Educación">
+<Section title={text.education}>
   <ul>
     {
       education.map(({ institution, startDate, endDate, area }) => {
         const startYear = new Date(startDate).getFullYear()
         const endYear =
-          endDate != null ? new Date(endDate).getFullYear() : "Actual"
+          endDate != null ? new Date(endDate).getFullYear() : text.present
         const years = `${startYear} - ${endYear}`
 
         return (
@@ -44,7 +52,7 @@ import { education } from "@cv"
 
   article h3 {
     font-weight: 500;
-    color: #111;
+    color: var(--text);
   }
 
   header {
@@ -55,7 +63,7 @@ import { education } from "@cv"
   }
 
   time {
-    color: #555;
+    color: var(--muted);
     font-size: 0.85rem;
     min-width: 102px;
   }

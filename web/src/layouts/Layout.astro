@@ -1,34 +1,51 @@
 ---
-import { basics } from "@cv"
+import { languagePaths, type Language, type Portfolio } from "@/portfolio"
 
 interface Props {
   title: string
+  language: Language
+  basics: Portfolio["basics"]
 }
 
-const { title } = Astro.props
-
-const { image, summary, url } = basics
+const { title, language, basics } = Astro.props
+const { image, summary } = basics
+const url = new URL(languagePaths[language], basics.url)
+const alternate = language === "es" ? "en" : "es"
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={language}>
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      let theme;
+      try {
+        theme = localStorage.getItem("portfolio-theme");
+      } catch {}
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = theme === "light" || theme === "dark"
+        ? theme
+        : prefersDark ? "dark" : "light";
+    </script>
     <title>{title}</title>
+    <link rel="canonical" href={url.href} />
+    <link rel="alternate" hreflang={language} href={url.href} />
+    <link rel="alternate" hreflang={alternate} href={new URL(languagePaths[alternate], basics.url).href} />
+    <link rel="alternate" hreflang="x-default" href={basics.url} />
     <meta name="description" content={summary} />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="image" href={image} />
 
-    <meta property="og:url" content={url} />
+    <meta property="og:url" content={url.href} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={summary} />
     <meta property="og:image" content="" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="twitter:domain" content={url.split("//")[1] ?? ''} />
-    <meta property="twitter:url" content={url} />
+    <meta property="twitter:domain" content={url.hostname} />
+    <meta property="twitter:url" content={url.href} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={summary} />
     <meta name="twitter:image" content="" />
@@ -40,6 +57,20 @@ const { image, summary, url } = basics
 
 <style is:global>
   html {
+    --surface: #fff;
+    --footer: #fdfdfd;
+    --text: #111;
+    --body: #666;
+    --muted: #555;
+    --secondary: #444;
+    --icon: #777;
+    --border: #eee;
+    --border-subtle: #f2f2f2;
+    --border-strong: #777;
+    --chip: #eee;
+    --hover: #eee;
+    color-scheme: light;
+    color: var(--text);
     font-family:
       Menlo,
       Monaco,
@@ -47,8 +78,39 @@ const { image, summary, url } = basics
       "Courier New",
       Courier,
       monospace;
-    background: #fff;
+    background: var(--surface);
     letter-spacing: -0.025rem;
+  }
+
+  html[data-theme="dark"] {
+    --surface: #181818;
+    --footer: #1c1c1c;
+    --text: #f2f2f2;
+    --body: #c1c1c1;
+    --muted: #b6b6b6;
+    --secondary: #ddd;
+    --icon: #b6b6b6;
+    --border: #414141;
+    --border-subtle: #343434;
+    --border-strong: #999;
+    --chip: #303030;
+    --hover: #3a3a3a;
+    color-scheme: dark;
+  }
+
+  html[data-theme="dark"] #hotkeypad {
+    --hotkeypad-bg-backdrop: #000;
+    --hotkeypad-bg-container: var(--surface);
+    --hotkeypad-bg-item-hover: var(--hover);
+    --hotkeypad-bg-kbd: var(--chip);
+    --hotkeypad-border-container: var(--border);
+    --hotkeypad-border-container-hover: var(--border-strong);
+    --hotkeypad-fg-muted: var(--body);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 
   body,
@@ -93,7 +155,7 @@ const { image, summary, url } = basics
   }
 
   p {
-    color: #666;
+    color: var(--body);
     font-size: 0.9rem;
     line-height: 1.5;
     margin: 0;
@@ -105,6 +167,18 @@ const { image, summary, url } = basics
   }
 
   @media print {
+    html[data-theme] {
+      --surface: #fff;
+      --text: #111;
+      --body: #444;
+      --muted: #444;
+      --secondary: #222;
+      --border-subtle: #ddd;
+      --border-strong: #777;
+      --chip: #eee;
+      color-scheme: light;
+    }
+
     .no-print {
       display: none !important;
     }

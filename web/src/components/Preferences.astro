@@ -1,0 +1,122 @@
+---
+import { copy, languagePaths, type Language } from "@/portfolio"
+
+interface Props {
+  language: Language
+}
+
+const { language } = Astro.props
+const text = copy[language]
+---
+
+<div class="preferences no-print" role="group" aria-label={text.preferences}>
+  <a class="download" href="/cv-alejandro-sanchez-monzon.pdf" download>
+    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+    </svg>
+    {text.downloadCv}
+  </a>
+  <div class="languages">
+    <a href={languagePaths.es} lang="es" hreflang="es" aria-label="Español" aria-current={language === "es" ? "page" : undefined}>ES</a>
+    <a href={languagePaths.en} lang="en" hreflang="en" aria-label="English" aria-current={language === "en" ? "page" : undefined}>EN</a>
+  </div>
+  <button type="button" aria-label={text.theme} title={text.theme} aria-pressed="false" id="theme-toggle" hidden>
+    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.5 15.4A9 9 0 0 1 8.6 3.5a9 9 0 1 0 11.9 11.9Z" />
+    </svg>
+  </button>
+</div>
+
+<script>
+  const toggle = document.getElementById("theme-toggle") as HTMLButtonElement
+  const root = document.documentElement
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+
+  let selectedTheme: string | null = null
+  try {
+    selectedTheme = localStorage.getItem("portfolio-theme")
+  } catch {}
+
+  function applyTheme() {
+    const dark = selectedTheme === "dark" || (selectedTheme !== "light" && systemTheme.matches)
+    root.dataset.theme = dark ? "dark" : "light"
+    toggle.setAttribute("aria-pressed", String(dark))
+  }
+
+  toggle.addEventListener("click", () => {
+    selectedTheme = root.dataset.theme === "dark" ? "light" : "dark"
+    try {
+      localStorage.setItem("portfolio-theme", selectedTheme)
+    } catch {}
+    applyTheme()
+  })
+
+  systemTheme.addEventListener("change", applyTheme)
+  applyTheme()
+  toggle.hidden = false
+</script>
+
+<style>
+  .preferences {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    max-width: 700px;
+    margin: 0 auto 1rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .languages,
+  .download,
+  button {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .languages {
+    display: inline-flex;
+  }
+
+  a,
+  button {
+    display: inline-grid;
+    place-items: center;
+    min-width: 36px;
+    min-height: 36px;
+    color: inherit;
+    border-radius: 5px;
+  }
+
+  .download {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-inline: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  a[aria-current],
+  button[aria-pressed="true"] {
+    background: var(--chip);
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  a:hover,
+  button:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+
+  button {
+    padding: 0;
+    background: var(--surface);
+    cursor: pointer;
+  }
+
+  button[hidden] {
+    display: none;
+  }
+</style>

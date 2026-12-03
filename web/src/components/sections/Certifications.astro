@@ -1,0 +1,50 @@
+---
+import type { Portfolio } from "@/portfolio"
+import Section from "../Section.astro"
+
+interface Props {
+  title: string
+  certificates: Portfolio["certificates"]
+}
+
+const { title, certificates } = Astro.props
+---
+
+<Section {title}>
+  <ul>
+    {certificates.map((certificate) => "code" in certificate && certificate.code && (
+      <li>
+        <span>{certificate.code}</span>
+        <a href={certificate.url}>{certificate.name}</a>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  ul {
+    display: grid;
+    gap: 8px;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 7ch 1fr;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+
+  span {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 3px;
+  }
+</style>

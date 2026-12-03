@@ -6,7 +6,7 @@
     "email": "alejandrosanchezmonzon1@gmail.com",
     "phone": "",
     "url": "https://alejandrosanchezmonzon.github.io/",
-    "summary": "Diseño y mantengo pipelines de datos en Azure. En Capgemini trabajo en un equipo internacional y ayudo a migrar pipelines a un modelo configurable por metadatos. Uso Azure Data Factory, Data Lake Storage, Synapse, Python, PySpark y SQL. Cuento con las certificaciones Microsoft Fabric Data Engineer Associate (DP-700) y GitHub Copilot (GH-300).",
+    "summary": "Diseño y mantengo pipelines de datos en Azure. En Capgemini trabajo en un equipo internacional y ayudo a migrar pipelines a un modelo configurable por metadatos. Uso Azure Data Factory, Data Lake Storage, Synapse, Python, PySpark y SQL.",
     "location": {
       "address": "",
       "postalCode": "28300",
@@ -45,7 +45,7 @@
     },
     {
       "name": "VML The Cocktail",
-      "position": "Data Engineer",
+      "position": "Junior Data Engineer",
       "url": "https://www.vml.com/",
       "startDate": "2024-10",
       "endDate": "2025-12",
@@ -55,6 +55,20 @@
         "Snowflake",
         "Azure Data Factory",
         "Databricks"
+      ]
+    },
+    {
+      "name": "Hogrefe TEA Ediciones",
+      "position": "Junior Software Engineer",
+      "url": "https://web.teaediciones.com/",
+      "startDate": "2023-03-21",
+      "endDate": "2024-06",
+      "summary": "Desarrollo de sitios web para TEA Ediciones y PsyCommunity con Angular, y de soluciones internas con APIs REST en .NET, SQL Server y Git.",
+      "highlights": [
+        "Angular",
+        ".NET",
+        "SQL Server",
+        "Git"
       ]
     }
   ],
@@ -108,10 +122,23 @@
   ],
   "certificates": [
     {
-      "name": "AWS Cloud Practitioner",
+      "name": "Microsoft Certified: Fabric Data Engineer Associate",
+      "issuer": "Microsoft",
+      "code": "DP-700",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/"
+    },
+    {
+      "name": "GitHub Copilot",
+      "issuer": "GitHub",
+      "code": "GH-300",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/"
+    },
+    {
+      "name": "AWS Certified Cloud Practitioner",
       "date": "2024-02-01",
       "issuer": "Amazon Web Services",
-      "url": "https://www.credly.com/badges/8b5303a8-b7da-4a9a-9a73-d2490bd0f16b/linked_in_profile"
+      "url": "https://www.credly.com/badges/8b5303a8-b7da-4a9a-9a73-d2490bd0f16b/linked_in_profile",
+      "code": "AWS"
     },
     {
       "name": "Certified Kotlin Backend Developer",
@@ -136,6 +163,40 @@
   ],
   "skills": [
     {
+      "name": "Python",
+      "level": "",
+      "keywords": [
+        "Análisis de datos",
+        "Científico de datos",
+        "Ingeniero de datos"
+      ]
+    },
+    {
+      "name": "SQL",
+      "level": "",
+      "keywords": [
+        "Bases de datos",
+        "Backend"
+      ]
+    },
+    {
+      "name": "PySpark",
+      "level": "",
+      "keywords": [
+        "Ingeniería de datos"
+      ]
+    },
+    {
+      "name": "Azure",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "Microsoft Fabric",
+      "level": "",
+      "keywords": []
+    },
+    {
       "name": "Azure Data Factory",
       "level": "",
       "keywords": [
@@ -157,30 +218,6 @@
       ]
     },
     {
-      "name": "PySpark",
-      "level": "",
-      "keywords": [
-        "Ingeniería de datos"
-      ]
-    },
-    {
-      "name": "Python",
-      "level": "",
-      "keywords": [
-        "Análisis de datos",
-        "Científico de datos",
-        "Ingeniero de datos"
-      ]
-    },
-    {
-      "name": "SQL",
-      "level": "",
-      "keywords": [
-        "Bases de datos",
-        "Backend"
-      ]
-    },
-    {
       "name": "dbt",
       "level": "",
       "keywords": [
@@ -199,6 +236,13 @@
       "level": "",
       "keywords": [
         "Ingeniería de datos"
+      ]
+    },
+    {
+      "name": "Azure DevOps",
+      "level": "",
+      "keywords": [
+        "CI/CD"
       ]
     },
     {
@@ -230,6 +274,27 @@
         "Desarrollo de Software",
         "Backend"
       ]
+    },
+    {
+      "name": "Angular",
+      "level": "",
+      "keywords": [
+        "Frontend"
+      ]
+    },
+    {
+      "name": ".NET",
+      "level": "",
+      "keywords": [
+        "Backend"
+      ]
+    },
+    {
+      "name": "SQL Server",
+      "level": "",
+      "keywords": [
+        "Bases de datos"
+      ]
     }
   ],
   "languages": [
@@ -259,49 +324,52 @@
   ],
   "projects": [
     {
-      "name": "F1 Bets Cobetes",
-      "isActive": true,
-      "description": "Aplicación de pronósticos de Fórmula 1 con inicio de sesión, cierre de pronósticos según el plazo y clasificación automática.",
+      "name": "Autenticación de billetes con aprendizaje automático",
+      "isActive": false,
+      "description": "Proyecto final de BIGDATA+. Compara k vecinos más próximos y XGBoost para distinguir billetes auténticos y falsos a partir de características de imágenes escaneadas.",
       "highlights": [
-        "Astro",
-        "React",
-        "TypeScript",
-        "Turso"
+        "Python",
+        "Jupyter",
+        "k-NN",
+        "XGBoost"
       ],
-      "url": "https://github.com/AlejandroSanchezMonzon/f1-bets-cobetes",
-      "github": "https://github.com/AlejandroSanchezMonzon/f1-bets-cobetes"
+      "url": "https://github.com/AlejandroSanchezMonzon/Analisis-Datos-BIGDATA-2023-2024/tree/master/ProyectoFinal",
+      "github": "https://github.com/AlejandroSanchezMonzon/Analisis-Datos-BIGDATA-2023-2024"
     },
     {
-      "name": "Residuos de Madrid: datos abiertos",
+      "name": "Aplicación de reserva de espacios escolares",
       "isActive": false,
-      "description": "Proyecto académico de ETL en Kotlin. Procesa datos abiertos sobre recogida de residuos y genera informes por distrito.",
+      "description": "Proyecto final de DAM en equipo. La aplicación Android permite consultar disponibilidad y solicitar espacios del IES Luis Vives. Los administradores gestionan reservas, espacios y roles.",
+      "highlights": [
+        "Android"
+      ],
+      "url": "https://github.com/AlejandroSanchezMonzon/tfg-gestion-espacios",
+      "github": "https://github.com/AlejandroSanchezMonzon/tfg-gestion-espacios"
+    },
+    {
+      "name": "ETL de residuos y reciclaje de Madrid",
+      "isActive": false,
+      "description": "Proyecto académico en equipo. Convierte datos abiertos de recogida de residuos de CSV a JSON y XML y genera informes HTML por distrito y tipo de residuo.",
       "highlights": [
         "Kotlin",
-        "ETL",
-        "Datos abiertos"
+        "CSV",
+        "JSON",
+        "XML"
       ],
       "url": "https://github.com/AlejandroSanchezMonzon/AD-P01-Residuos",
       "github": "https://github.com/AlejandroSanchezMonzon/AD-P01-Residuos"
     },
     {
-      "name": "TFC: Gestión de espacios de un centro escolar",
+      "name": "Microservicios de BiquesDAM",
       "isActive": false,
-      "description": "En respuesta a las necesidades expresadas por el IES Luis Vives y para mejorar su experiencia con la organización de los espacios comunes, nuestro grupo consideró útil desarrollar un recurso digital para facilitar su gestión.",
+      "description": "Proyecto académico en equipo. Desarrollamos APIs REST con Spring Boot y Ktor y ejecutamos varios motores de base de datos en Docker.",
       "highlights": [
-        "API Rest",
-        "Docker",
-        "Flutter",
-        "Git",
-        "JUnit",
-        "Kotlin",
+        "Spring Boot",
         "Ktor",
-        "Microservicios",
-        "Mockito",
-        "Mongo DB",
-        "Spring Boot"
+        "Docker"
       ],
-      "url": "https://www.linkedin.com/in/alejandrosm/details/projects/844258084/multiple-media-viewer/?profileId=ACoAADhqQhMBpBL5kCKpCv_ik-VJmSPZ6QfE7yM&treasuryMediaId=1635532550162",
-      "github": "https://github.com/AlejandroSanchezMonzon/tfg-gestion-espacios"
+      "url": "https://github.com/AlejandroSanchezMonzon/Microservicios-BiquesDAM-Spring-Ktor",
+      "github": "https://github.com/AlejandroSanchezMonzon/Microservicios-BiquesDAM-Spring-Ktor"
     }
   ]
 }

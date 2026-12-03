@@ -1,16 +1,24 @@
 ---
 import Section from "../Section.astro";
 
-import { work } from "@cv";
+import { copy, type Language, type Portfolio } from "@/portfolio"
+
+interface Props {
+  work: Portfolio["work"]
+  language: Language
+}
+
+const { work, language } = Astro.props
+const text = copy[language]
 ---
 
-<Section title="Experiencia laboral">
+<Section title={text.experience}>
   <ul>
     {
       work.map(({ name, startDate, endDate, position, summary, url }) => {
         const startYear = new Date(startDate).getFullYear();
         const endYear =
-          endDate != null ? new Date(endDate).getFullYear() : "Actual";
+          endDate != null ? new Date(endDate).getFullYear() : text.present;
         const years = `${startYear} - ${endYear}`;
 
         return (
@@ -19,7 +27,7 @@ import { work } from "@cv";
               <header>
                 <div>
                   <h3>
-                    <a href={url} title={`Ver ${name}`} target="_blank">
+                    <a href={url} title={text.view(name)} target="_blank" rel="noopener noreferrer">
                       {name}
                     </a>
                   </h3>
@@ -49,11 +57,11 @@ import { work } from "@cv";
 
   article h3 {
     font-weight: 500;
-    color: #111;
+    color: var(--text);
   }
 
   article a {
-    color: #111;
+    color: var(--text);
   }
 
   article a:hover {
@@ -61,7 +69,7 @@ import { work } from "@cv";
   }
 
   article h4 {
-    color: #222;
+    color: var(--secondary);
     font-weight: 400;
   }
 
@@ -73,7 +81,7 @@ import { work } from "@cv";
   }
 
   time {
-    color: #555;
+    color: var(--muted);
     font-size: 0.85rem;
     min-width: 102px;
   }

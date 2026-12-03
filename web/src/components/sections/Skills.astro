@@ -1,68 +1,21 @@
 ---
-import { skills } from "@cv";
-import Amazon from "@/icons/skills/amazon.astro";
-import Angular from "@/icons/skills/angular.astro";
-import CSS from "@/icons/skills/css.astro";
-import Docker from "@/icons/skills/docker.astro";
-import Flutter from "@/icons/skills/flutter.astro";
-import Git from "@/icons/skills/git.astro";
-import Hibernate from "@/icons/skills/hibernate.astro";
-import HTML from "@/icons/skills/html.astro";
-import Java from "@/icons/skills/java.astro";
-import JPA from "@/icons/skills/jpa.astro";
-import JUnit from "@/icons/skills/junit.astro";
-import Kotlin from "@/icons/skills/kotlin.astro";
-import Ktor from "@/icons/skills/ktor.astro";
-import Mockito from "@/icons/skills/mockito.astro";
-import SQL from "@/icons/skills/sql.astro";
-import Python from "@/icons/skills/python.astro";
-import Section from "../Section.astro";
-import SpringBoot from "@/icons/skills/spring.astro";
-import Tailwind from "@/icons/skills/tailwind.astro";
-import TypeScript from "@/icons/skills/typescript.astro";
+import TechnologyIcon from "@/icons/TechnologyIcon.astro"
+import type { Portfolio } from "@/portfolio"
+import Section from "../Section.astro"
 
-const SKILLS_ICONS: Record<string, any> = {
-  Amazon,
-  Angular,
-  CSS,
-  Docker,
-  Flutter,
-  Git,
-  Hibernate,
-  HTML,
-  Java,
-  JPA,
-  JUnit,
-  Kotlin,
-  Ktor,
-  Mockito,
-  SQL,
-  Python,
-  SpringBoot,
-  Tailwind,
-  TypeScript,
-};
+interface Props {
+  title: string
+  skills: Portfolio["skills"]
+}
+
+const { title, skills } = Astro.props
 ---
 
-<Section title="Habilidades">
+<Section {title}>
   <ul>
-    {
-      skills.map(({ name }) => {
-        const iconName =
-          name === "Spring Boot"
-            ? "SpringBoot"
-            : name === "Amazon Web Services"
-              ? "Amazon"
-              : name;
-        const Icon = SKILLS_ICONS[iconName];
-
-        return (
-          <li>
-            {Icon && <Icon />} <span>{name}</span>
-          </li>
-        );
-      })
-    }
+    {skills.map(({ name }) => (
+      <li><TechnologyIcon {name} /> <span>{name}</span></li>
+    ))}
   </ul>
 </Section>
 
@@ -75,9 +28,9 @@ const SKILLS_ICONS: Record<string, any> = {
 
   li {
     align-items: center;
-    background: #eee;
+    background: var(--chip);
     border-radius: 6px;
-    color: black;
+    color: var(--text);
     display: flex;
     font-size: 0.8rem;
     font-weight: 500;

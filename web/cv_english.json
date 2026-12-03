@@ -1,12 +1,12 @@
 {
   "basics": {
-    "name": "Alejandro Sanchez Monzon",
-    "label": "Software Developer | AHK Big Data Student | AWS Cloud Practitioner | Certified Kotlin Developer",
-    "image": "/me.webp",
+    "name": "Alejandro Sánchez Monzón",
+    "label": "Azure Data Engineer at Capgemini",
+    "image": "/profile-linkedin.jpg",
     "email": "alejandrosanchezmonzon1@gmail.com",
     "phone": "",
     "url": "https://alejandrosanchezmonzon.github.io/",
-    "summary": "Passionate about new technologies, data analysis, machine learning and software development. Always looking for new challenges and challenges.",
+    "summary": "I design and maintain data pipelines in Azure. At Capgemini I work on an international team and help migrate pipelines to a metadata-driven framework. I work with Azure Data Factory, Data Lake Storage, Synapse, Python, PySpark, and SQL.",
     "location": {
       "address": "",
       "postalCode": "28300",
@@ -17,8 +17,8 @@
     "profiles": [
       {
         "network": "LinkedIn",
-        "username": "alexandrosm",
-        "url": "https://linkedin.com/in/alejandrosm/"
+        "username": "alejandrosm",
+        "url": "https://www.linkedin.com/in/alejandrosm/"
       },
       {
         "network": "GitHub",
@@ -29,28 +29,47 @@
   },
   "work": [
     {
-      "name": "Hogrefe TEA Ediciones & PsyCommunity",
-      "position": "Software Developer Trainee",
-      "url": "https://web.teaediciones.com/",
-      "startDate": "2023-03-21",
+      "name": "Capgemini",
+      "position": "Azure Data Engineer",
+      "url": "https://www.capgemini.com/es-es/",
+      "startDate": "2026-01",
       "endDate": null,
-      "summary": "Front-end development of the company's public website and PsyCommunity website (attached company). Use of Angular as a web framework to make calls to a Rest API based on .NET. Use of Git for version control.",
+      "summary": "Develop and maintain Azure pipelines. Migrate workflows to a metadata-driven framework using Azure Data Factory, Data Lake Storage, Synapse, PySpark, and SQL.",
       "highlights": [
-        "Angular",
-        "API Rest",
-        "Git",
-        "JavaScript & TypeScript",
-        "SQL"
+        "Azure Data Factory",
+        "Azure Synapse",
+        "PySpark",
+        "SQL",
+        "Azure DevOps"
       ]
     },
     {
-      "name": "Colegio Sagrada Familia de Aranjuez FESD",
-      "position": "Youth Ministry Volunteer",
-      "url": "https://aranjuez.fesd.es/",
-      "startDate": "2018-09-01",
-      "endDate": null,
-      "summary": "Accompanying boys and girls from 8 to 16 years old. Possessing by competence the planning and delivery of weekly sessions, which have as a principle the social and religious development.",
-      "highlights": ["Volunteering", "Teamwork"]
+      "name": "VML The Cocktail",
+      "position": "Junior Data Engineer",
+      "url": "https://www.vml.com/",
+      "startDate": "2024-10",
+      "endDate": "2025-12",
+      "summary": "Built data ingestion and transformation workflows with dbt and Snowflake, and worked with Azure Data Factory and Databricks.",
+      "highlights": [
+        "dbt",
+        "Snowflake",
+        "Azure Data Factory",
+        "Databricks"
+      ]
+    },
+    {
+      "name": "Hogrefe TEA Ediciones",
+      "position": "Junior Software Engineer",
+      "url": "https://web.teaediciones.com/",
+      "startDate": "2023-03-21",
+      "endDate": "2024-06",
+      "summary": "Developed websites for TEA Ediciones and PsyCommunity with Angular and built internal tools using .NET REST APIs, SQL Server, and Git.",
+      "highlights": [
+        "Angular",
+        ".NET",
+        "SQL Server",
+        "Git"
+      ]
     }
   ],
   "volunteer": [
@@ -61,29 +80,36 @@
       "startDate": "2018-09-01",
       "endDate": null,
       "summary": "Accompanying boys and girls from 8 to 16 years old. Possessing by competence the planning and delivery of weekly sessions, which have as a principle the social and religious development.",
-      "highlights": ["Volunteering", "Teamwork"]
+      "highlights": [
+        "Volunteering",
+        "Teamwork"
+      ]
     }
   ],
   "education": [
     {
       "institution": "German Chamber of Commerce for Spain",
       "url": "https://www.ahk.es/es/",
-      "area": "German VET Master's Degree in Data and Process Analysis",
+      "area": "German VET Master’s in Data and Process Analysis",
       "studyType": "Master of Vocational Education and Training",
       "startDate": "2023-09-04",
       "endDate": "2024-05-31",
       "score": "",
-      "courses": ["AWS Cloud Practitioner"]
+      "courses": [
+        "AWS Cloud Practitioner"
+      ]
     },
     {
       "institution": "IES Luis Vives",
       "url": "https://www.iesluisvives.es/",
-      "area": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma",
-      "studyType": "Ciclo Formativo de Grado Superior",
+      "area": "Higher Vocational Diploma in Multiplatform Application Development",
+      "studyType": "Higher Vocational Education and Training",
       "startDate": "2021-09-08",
       "endDate": "2023-06-21",
       "score": "APTO",
-      "courses": ["Certified Kotlin Backend Developer By JetBrains"]
+      "courses": [
+        "Certified Kotlin Backend Developer By JetBrains"
+      ]
     }
   ],
   "awards": [
@@ -96,10 +122,23 @@
   ],
   "certificates": [
     {
-      "name": "AWS Cloud Practitioner",
+      "name": "Microsoft Certified: Fabric Data Engineer Associate",
+      "issuer": "Microsoft",
+      "code": "DP-700",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/"
+    },
+    {
+      "name": "GitHub Copilot",
+      "issuer": "GitHub",
+      "code": "GH-300",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/"
+    },
+    {
+      "name": "AWS Certified Cloud Practitioner",
       "date": "2024-02-01",
       "issuer": "Amazon Web Services",
-      "url": "https://www.credly.com/badges/8b5303a8-b7da-4a9a-9a73-d2490bd0f16b/linked_in_profile"
+      "url": "https://www.credly.com/badges/8b5303a8-b7da-4a9a-9a73-d2490bd0f16b/linked_in_profile",
+      "code": "AWS"
     },
     {
       "name": "Certified Kotlin Backend Developer",
@@ -122,107 +161,6 @@
       "summary": ""
     }
   ],
-  "habilidades": [
-    {
-      "nombre": "HTML",
-      "level": "",
-      "keywords": ["Desarrollo Web", "Frontend"]
-    },
-    {
-      "name": "CSS",
-      "level": "",
-      "keywords": ["Desarrollo Web", "Frontend"]
-    },
-    {
-      "name": "Angular",
-      "level": "",
-      "keywords": ["Desarrollo Web", "Frontend"]
-    },
-    {
-      "name": "Tailwind",
-      "level": "",
-      "keywords": ["Desarrollo Web", "Frontend"]
-    },
-    {
-      "name": "Java",
-      "level": "",
-      "keywords": ["Desarrollo de Software", "Backend"]
-    },
-    {
-      "name": "Python",
-      "level": "",
-      "keywords": [
-        "Análisis de datos",
-        "Científico de datos",
-        "Ingeniero de datos"
-      ]
-    },
-    {
-      "name": "TypeScript",
-      "level": "",
-      "keywords": ["Desarrollo Web", "Frontend"]
-    },
-    {
-      "name": "Kotlin",
-      "level": "",
-      "keywords": ["Desarrollo de Software", "Backend"]
-    },
-    {
-      "name": "Flutter",
-      "level": "",
-      "keywords": ["Desarrollo de Software", "Frontend"]
-    },
-    {
-      "name": "SQL",
-      "level": "",
-      "keywords": ["Bases de datos", "Backend"]
-    },
-    {
-      "name": "Hibernate",
-      "level": "",
-      "keywords": ["Desarrollo de Software", "Backend"]
-    },
-    {
-      "name": "JPA",
-      "level": "",
-      "keywords": ["Desarrollo de Software", "Backend"]
-    },
-    {
-      "name": "Spring Boot",
-      "level": "",
-      "keywords": ["Desarrollo de API Rest", "Backend"]
-    },
-    {
-      "name": "Ktor",
-      "level": "",
-      "keywords": ["Desarrollo de API Rest", "Backend"]
-    },
-    {
-      "name": "Git",
-      "level": "",
-      "keywords": ["Control de versiones"]
-    },
-    {
-      "name": "Amazon Web Services",
-      "level": "",
-      "keywords": ["Nube"]
-    },
-    {
-      "name": "Docker",
-      "level": "",
-      "keywords": ["Backend"]
-    },
-    {
-      "name": "JUnit",
-      "level": "",
-      "keywords": ["Testing", "Backend"]
-    },
-    {
-      "name": "Mockito",
-      "level": "",
-      "keywords": ["Testing", "Backend"]
-    }
-  ],
   "languages": [
     {
       "language": "Spanish",
@@ -236,7 +174,10 @@
   "interests": [
     {
       "name": "",
-      "keywords": ["", ""]
+      "keywords": [
+        "",
+        ""
+      ]
     }
   ],
   "references": [
@@ -247,51 +188,188 @@
   ],
   "projects": [
     {
-      "name": "TFC: Application for the Management of Common School Center Spaces",
+      "name": "Banknote authentication with machine learning",
       "isActive": false,
-      "description": "In response to the needs expressed by IES Luis Vives and to improve their experience with the organization of common spaces, our group considered it useful to develop a digital resource to facilitate their management.",
+      "description": "BIGDATA+ final project. Compares k-nearest neighbors and XGBoost to distinguish genuine and counterfeit banknotes using features from scanned images.",
       "highlights": [
-        "API Rest",
-        "docker",
-        "Flutter",
-        "Git",
-        "JUnit",
-        "Kotlin",
-        "Ktor",
-        "Microservices",
-        "Mockito",
-        "Mongo DB",
-        "Spring Boot"
+        "Python",
+        "Jupyter",
+        "k-NN",
+        "XGBoost"
       ],
-      "url": "https://www.linkedin.com/in/alejandrosm/details/projects/844258084/multiple-media-viewer/?profileId=ACoAADhqQhMBpBL5kCKpCv_ik-VJmSPZ6QfE7yM&treasuryMediaId=1635532550162",
+      "url": "https://github.com/AlejandroSanchezMonzon/Analisis-Datos-BIGDATA-2023-2024/tree/master/ProyectoFinal",
+      "github": "https://github.com/AlejandroSanchezMonzon/Analisis-Datos-BIGDATA-2023-2024"
+    },
+    {
+      "name": "School space booking app",
+      "isActive": false,
+      "description": "DAM final team project. The Android app lets students and teachers check availability and request spaces at IES Luis Vives. Administrators manage bookings, spaces, and roles.",
+      "highlights": [
+        "Android"
+      ],
+      "url": "https://github.com/AlejandroSanchezMonzon/tfg-gestion-espacios",
       "github": "https://github.com/AlejandroSanchezMonzon/tfg-gestion-espacios"
     },
     {
-      "name": "Gestión Datos Abiertos: Residuos de Madrid 2021 - Análisis de datos",
+      "name": "Madrid waste and recycling ETL",
       "isActive": false,
-      "description": "Analysis, management and manipulation of data (data filtering and export/import in different file formats) in relation to container and waste collection in all districts of Madrid, following ETL techniques of data analysis for subsequent visualization.",
-      "highlights": ["ETL", "Data Analysis", "CSS", "Git", "HTML", "Kotlin"],
+      "description": "Academic team project. Converts open waste collection data from CSV to JSON and XML and generates HTML reports by district and waste type.",
+      "highlights": [
+        "Kotlin",
+        "CSV",
+        "JSON",
+        "XML"
+      ],
       "url": "https://github.com/AlejandroSanchezMonzon/AD-P01-Residuos",
       "github": "https://github.com/AlejandroSanchezMonzon/AD-P01-Residuos"
     },
     {
-      "name": "McDAM - CRUD with GUI.",
+      "name": "BiquesDAM microservices",
       "isActive": false,
-      "description": "Program that simulates the operation of «McDonald's» self-service machines, which allow you to order a list of products to be paid for, following several different methods.",
+      "description": "Academic team project. Built REST APIs with Spring Boot and Ktor, backed by multiple database engines running in Docker.",
       "highlights": [
-        "CSS",
-        "Git",
-        "HTML",
-        "Java",
-        "JDBC",
-        "JUnit",
-        "Mockito",
-        "MySQL",
-        "Scrum",
-        "UML"
+        "Spring Boot",
+        "Ktor",
+        "Docker"
       ],
-      "url": "https://github.com/AlejandroSanchezMonzon/ProyectoFinal-1DAM-McDAM",
-      "github": "https://github.com/AlejandroSanchezMonzon/ProyectoFinal-1DAM-McDAM"
+      "url": "https://github.com/AlejandroSanchezMonzon/Microservicios-BiquesDAM-Spring-Ktor",
+      "github": "https://github.com/AlejandroSanchezMonzon/Microservicios-BiquesDAM-Spring-Ktor"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Python",
+      "level": "",
+      "keywords": [
+        "Data analysis",
+        "Data scientist",
+        "Data engineer"
+      ]
+    },
+    {
+      "name": "SQL",
+      "level": "",
+      "keywords": [
+        "Databases",
+        "Backend"
+      ]
+    },
+    {
+      "name": "PySpark",
+      "level": "",
+      "keywords": [
+        "Data engineering"
+      ]
+    },
+    {
+      "name": "Azure",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "Microsoft Fabric",
+      "level": "",
+      "keywords": []
+    },
+    {
+      "name": "Azure Data Factory",
+      "level": "",
+      "keywords": [
+        "Data engineering"
+      ]
+    },
+    {
+      "name": "Azure Data Lake Storage",
+      "level": "",
+      "keywords": [
+        "Data engineering"
+      ]
+    },
+    {
+      "name": "Azure Synapse",
+      "level": "",
+      "keywords": [
+        "Data engineering"
+      ]
+    },
+    {
+      "name": "dbt",
+      "level": "",
+      "keywords": [
+        "Data engineering"
+      ]
+    },
+    {
+      "name": "Snowflake",
+      "level": "",
+      "keywords": [
+        "Data engineering"
+      ]
+    },
+    {
+      "name": "Databricks",
+      "level": "",
+      "keywords": [
+        "Data engineering"
+      ]
+    },
+    {
+      "name": "Azure DevOps",
+      "level": "",
+      "keywords": [
+        "CI/CD"
+      ]
+    },
+    {
+      "name": "Git",
+      "level": "",
+      "keywords": [
+        "Version control"
+      ]
+    },
+    {
+      "name": "Docker",
+      "level": "",
+      "keywords": [
+        "Backend"
+      ]
+    },
+    {
+      "name": "TypeScript",
+      "level": "",
+      "keywords": [
+        "Web development",
+        "Frontend"
+      ]
+    },
+    {
+      "name": "Kotlin",
+      "level": "",
+      "keywords": [
+        "Desarrollo de Software",
+        "Backend"
+      ]
+    },
+    {
+      "name": "Angular",
+      "level": "",
+      "keywords": [
+        "Frontend"
+      ]
+    },
+    {
+      "name": ".NET",
+      "level": "",
+      "keywords": [
+        "Backend"
+      ]
+    },
+    {
+      "name": "SQL Server",
+      "level": "",
+      "keywords": [
+        "Databases"
+      ]
     }
   ]
 }

@@ -1,0 +1,57 @@
+---
+import About from "@/components/sections/About.astro"
+import Certifications from "@/components/sections/Certifications.astro"
+import Education from "@/components/sections/Education.astro"
+import Experience from "@/components/sections/Experience.astro"
+import Hero from "@/components/sections/Hero.astro"
+import Projects from "@/components/sections/Projects.astro"
+import Skills from "@/components/sections/Skills.astro"
+import KeyboardManager from "@/components/KeyboardManager.astro"
+import Preferences from "@/components/Preferences.astro"
+import Layout from "@/layouts/Layout.astro"
+import { copy, portfolios, type Language } from "@/portfolio"
+
+interface Props {
+  language: Language
+}
+
+const { language } = Astro.props
+const { basics, work, education, certificates, projects, skills } = portfolios[language]
+const { name, label, summary } = basics
+const text = copy[language]
+---
+
+<Layout title={`${text.title} ${name} - ${label}`} {basics} {language}>
+  <main>
+    <Preferences {language} />
+    <Hero {basics} {language} />
+    <About title={text.about} {summary} />
+    <Experience {work} {language} />
+    <Education {education} {language} />
+    <Certifications title={text.certifications} {certificates} />
+    <Projects {projects} {language} />
+    <Skills title={text.skills} {skills} />
+  </main>
+
+  <KeyboardManager profiles={basics.profiles} {language} />
+</Layout>
+
+<style>
+  main {
+    padding: 2rem 4rem 4rem;
+    margin: auto;
+    width: 100%;
+  }
+
+  @media (width <= 700px) {
+    main {
+      padding: 1.5rem 2rem 2rem;
+    }
+  }
+
+  @media print {
+    main {
+      padding-top: 2rem;
+    }
+  }
+</style>

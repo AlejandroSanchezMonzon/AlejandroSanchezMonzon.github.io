@@ -2,9 +2,15 @@
 import 'hotkeypad/reset.css'
 import 'hotkeypad/index.css'
 import { type SocialIcon } from "@/types"
-import { basics } from "@cv"
+import { copy, type Language, type Portfolio } from "@/portfolio"
 
-const { profiles } = basics
+interface Props {
+  profiles: Portfolio["basics"]["profiles"]
+  language: Language
+}
+
+const { profiles, language } = Astro.props
+const text = copy[language]
 
 const SOCIAL_ICONS: SocialIcon = {
   GitHub: `<svg
@@ -50,7 +56,7 @@ const profilesInfo = profiles.map(({ network, url }) => {
   return {
     id: network,
     section: "Social",
-    title: `Visitar ${network}`,
+    title: text.view(network),
     url,
     icon,
     hotkey: `ctrl+${firstLetter}`
@@ -59,10 +65,10 @@ const profilesInfo = profiles.map(({ network, url }) => {
 ---
 
 <footer id="normal-footer" class="no-print">
-  Pulsa <kbd>Ctrl/Cmd</kbd> + <kbd>K</kbd> para abrir la paleta de comandos.
+  {text.commandHint}
 </footer>
 
-<div id="footer-button" class="no-print">
+<button id="footer-button" type="button" class="no-print" aria-label={text.commandSearch}>
   <svg
     xmlns="http://www.w3.org/2000/svg"
     class="icon icon-tabler icon-tabler-command"
@@ -70,7 +76,7 @@ const profilesInfo = profiles.map(({ network, url }) => {
     height="32"
     viewBox="0 0 24 24"
     stroke-width="1.5"
-    stroke="#777"
+    stroke="currentColor"
     fill="none"
     stroke-linecap="round"
     stroke-linejoin="round"
@@ -80,11 +86,15 @@ const profilesInfo = profiles.map(({ network, url }) => {
       d="M7 9a2 2 0 1 1 2 -2v10a2 2 0 1 1 -2 -2h10a2 2 0 1 1 -2 2v-10a2 2 0 1 1 2 2h-10"
     ></path>
   </svg>
-</div>
+</button>
 
 <div
   id="hotkeypad"
-  data-placeholder="Buscar comando"
+  class="no-print"
+  data-placeholder={text.commandSearch}
+  data-print={text.print}
+  data-actions={text.actions}
+  data-legend={JSON.stringify(text.commandLegend)}
   data-info={JSON.stringify(profilesInfo)}
 >
 </div>
@@ -103,8 +113,16 @@ const profilesInfo = profiles.map(({ network, url }) => {
   import HotKeyPad from "hotkeypad"
 
   const hotkeypad = new HotKeyPad()
-  const info = hotkeypad.instance.getAttribute("data-info") ?? "[]"
+  const { info = "[]", print, actions, legend = "[]" } = hotkeypad.instance.dataset
   const parsedInfo = JSON.parse(info) as Info[]
+
+  // HotKeyPad localizes its search input but supplies its own footer text.
+  const legendLabels = JSON.parse(legend) as string[]
+  hotkeypad.instance.querySelectorAll("footer p").forEach((item, index) => {
+    if (item.lastChild?.nodeType === Node.TEXT_NODE && legendLabels[index]) {
+      item.lastChild.textContent = legendLabels[index]
+    }
+  })
 
   const data = parsedInfo.map(
     ({ url, hotkey, icon, id, section, title }) => {
@@ -115,7 +133,7 @@ const profilesInfo = profiles.map(({ network, url }) => {
         hotkey,
         section,
         handler: () => {
-          window.open(url, "_blank")
+          window.open(url, "_blank", "noopener,noreferrer")
         }
       }
     }
@@ -123,12 +141,12 @@ const profilesInfo = profiles.map(({ network, url }) => {
   hotkeypad.setCommands([
     {
       id: "print",
-      title: "Imprimir",
+      title: print ?? "Print",
       icon: `<svg style="margin-right: 8px" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z" />
 </svg>`,
       hotkey: "ctrl+P",
-      section: "Acciones",
+      section: actions ?? "Actions",
       handler: () => {
         window.print()
       }
@@ -179,9 +197,11 @@ const profilesInfo = profiles.map(({ network, url }) => {
     }
 
     #footer-button {
-      background: #fff;
+      background: var(--surface);
+      color: var(--icon);
+      padding: 0;
       position: fixed;
-      border: 1px solid #eee;
+      border: 1px solid var(--border);
       right: 10px;
       bottom: 10px;
       width: 50px;
@@ -195,8 +215,8 @@ const profilesInfo = profiles.map(({ network, url }) => {
   }
 
   footer {
-    background: #fdfdfd;
-    border-top: 1px solid #eee;
+    background: var(--footer);
+    border-top: 1px solid var(--border);
     position: fixed;
     bottom: 0px;
     width: 100%;
@@ -210,12 +230,5 @@ const profilesInfo = profiles.map(({ network, url }) => {
     animation: linear 0.3s fadeIn;
     animation-timeline: --revealing;
     animation-range: entry 100% cover 10%;
-  }
-
-  kbd {
-    background: #eee;
-    border-radius: 4px;
-    padding: 2px 4px;
-    font-size: 12px;
   }
 </style>
