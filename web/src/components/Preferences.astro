@@ -1,21 +1,27 @@
 ---
-import { copy, cvPaths, languagePaths, type Language } from "@/portfolio"
+import ContactLinks from "@/components/ContactLinks.astro"
+import { copy, cvPaths, languagePaths, type Language, type Portfolio } from "@/portfolio"
 
 interface Props {
   language: Language
-  name: string
+  basics: Portfolio["basics"]
   role: string
 }
 
-const { language, name, role } = Astro.props
+const { language, basics, role } = Astro.props
 const text = copy[language]
 ---
 
 <header class="preferences no-print">
   <div class="bar">
-    <div class="identity"><strong>{name}</strong><span>{role}</span></div>
+    <div class="identity"><strong>{basics.name}</strong><span>{role}</span></div>
     <div class="controls" role="group" aria-label={text.preferences}>
-      <a class="download" href={cvPaths[language]} download>
+      <div class="quick-links"><ContactLinks {basics} {language} /></div>
+      <details class="contact-menu">
+        <summary>{text.contact}</summary>
+        <div class="contact-panel"><ContactLinks {basics} {language} labeled /></div>
+      </details>
+      <a class="download" href={cvPaths[language]} aria-label={text.downloadCv} title={text.downloadCv} download>
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
         </svg>
@@ -69,6 +75,20 @@ const text = copy[language]
   document.addEventListener("astro:after-swap", applyTheme)
   applyTheme()
 
+  document.addEventListener("click", (event) => {
+    const menu = document.querySelector<HTMLDetailsElement>(".contact-menu[open]")
+    if (!menu || !(event.target instanceof Element)) return
+    if (!menu.contains(event.target) || event.target.closest(".contact-panel a")) menu.open = false
+  })
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return
+    const menu = document.querySelector<HTMLDetailsElement>(".contact-menu[open]")
+    if (!menu?.getClientRects().length) return
+    menu.open = false
+    menu.querySelector("summary")?.focus({ preventScroll: true })
+  })
+
   let heroObserver: IntersectionObserver | undefined
 
   function observeHero() {
@@ -80,7 +100,9 @@ const text = copy[language]
     const headerHeight = header.offsetHeight
     header.toggleAttribute("data-scrolled", hero.getBoundingClientRect().bottom <= headerHeight)
     heroObserver = new IntersectionObserver(([entry]) => {
-      header.toggleAttribute("data-scrolled", entry.boundingClientRect.bottom <= headerHeight)
+      const scrolled = entry.boundingClientRect.bottom <= headerHeight
+      header.toggleAttribute("data-scrolled", scrolled)
+      if (!scrolled) header.querySelector(".contact-menu[open]")?.removeAttribute("open")
     }, { rootMargin: `-${headerHeight}px 0px 0px` })
     heroObserver.observe(hero)
   }
@@ -158,6 +180,90 @@ const text = copy[language]
     margin-inline-start: auto;
   }
 
+  .quick-links {
+    --contact-link-size: 36px;
+    display: none;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .contact-menu {
+    position: relative;
+    display: none;
+  }
+
+  .contact-menu summary {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 100%;
+    padding-inline: 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+  }
+
+  .contact-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .contact-menu summary::after {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-0.1rem) rotate(45deg);
+  }
+
+  .contact-menu[open] summary,
+  .contact-menu summary:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+
+  .contact-panel {
+    position: absolute;
+    top: calc(100% + 0.65rem);
+    left: 0;
+    display: grid;
+    min-width: 9rem;
+    padding: 0.3rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 5px 14px rgb(0 0 0 / 12%);
+  }
+
+  .preferences[data-scrolled] .controls {
+    gap: 6px;
+  }
+
+  .preferences[data-scrolled] .quick-links {
+    display: flex;
+  }
+
+  .preferences[data-scrolled] .download {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .preferences[data-scrolled] .download span {
+    display: none;
+  }
+
+  @media (700px < width <= 780px) {
+    .bar {
+      gap: 0.5rem;
+    }
+
+    .quick-links {
+      --contact-link-size: 32px;
+    }
+  }
+
   @media (width > 700px) {
     .preferences {
       max-width: none;
@@ -210,7 +316,16 @@ const text = copy[language]
     }
 
     .preferences[data-scrolled] .controls {
+      gap: 4px;
       margin-inline-start: 0;
+    }
+
+    .preferences[data-scrolled] .quick-links {
+      display: none;
+    }
+
+    .preferences[data-scrolled] .contact-menu {
+      display: block;
     }
   }
 

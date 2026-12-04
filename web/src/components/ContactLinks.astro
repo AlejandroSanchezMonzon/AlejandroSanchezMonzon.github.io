@@ -1,0 +1,109 @@
+---
+import { copy, type Language, type Portfolio } from "@/portfolio"
+import Mail from "@/icons/Mail.astro"
+import Phone from "@/icons/Phone.astro"
+import X from "@/icons/X.astro"
+import LinkedIn from "@/icons/LinkedIn.astro"
+import GitHub from "@/icons/GitHub.astro"
+import type { SocialIcon } from "@/types"
+
+interface Props {
+  basics: Portfolio["basics"]
+  language: Language
+  labeled?: boolean
+}
+
+const { basics, language, labeled = false } = Astro.props
+const { name, email, phone, profiles } = basics
+const text = copy[language]
+
+const SOCIAL_ICONS: SocialIcon = {
+  GitHub,
+  LinkedIn,
+  X,
+}
+---
+
+{
+  email && (
+    <a
+      class:list={{ "with-label": labeled }}
+      href={`mailto:${email}`}
+      title={text.email(name, email)}
+      aria-label={text.email(name, email)}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Mail />
+      {labeled && <span>{text.emailLabel}</span>}
+    </a>
+  )
+}
+{
+  phone && (
+    <a
+      class:list={{ "with-label": labeled }}
+      href={`tel:${phone}`}
+      title={text.phone(name, phone)}
+      aria-label={text.phone(name, phone)}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Phone />
+      {labeled && <span>{text.phoneLabel}</span>}
+    </a>
+  )
+}
+{
+  profiles.map(({ network, url }) => {
+    const Icon = SOCIAL_ICONS[network]
+    return (
+      <a
+        class:list={{ "with-label": labeled }}
+        href={url}
+        title={text.social(name, network)}
+        aria-label={text.social(name, network)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon />
+        {labeled && <span>{network}</span>}
+      </a>
+    )
+  })
+}
+
+<style>
+  a {
+    color: var(--contact-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    padding: 4px;
+    height: var(--contact-link-size, 32px);
+    width: var(--contact-link-size, 32px);
+    border-radius: 6px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  a:hover {
+    background: var(--hover);
+    border-color: var(--border-strong);
+  }
+
+  a.with-label {
+    justify-content: flex-start;
+    gap: 0.6rem;
+    width: 100%;
+    height: auto;
+    min-height: 36px;
+    padding-inline: 0.5rem;
+    border-color: transparent;
+  }
+
+  .with-label span {
+    color: var(--text);
+    font: 0.8rem system-ui, sans-serif;
+  }
+</style>

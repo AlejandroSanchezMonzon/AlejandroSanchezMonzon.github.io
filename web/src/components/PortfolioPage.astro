@@ -23,7 +23,7 @@ const text = copy[language]
 
 <Layout title={`${text.title} ${name} - ${label}`} {basics} {language}>
   <main>
-    <Preferences {language} {name} role={work[0]?.position ?? label} />
+    <Preferences {language} {basics} role={work[0]?.position ?? label} />
     <Hero {basics} {language} />
     <About title={text.about} {summary} />
     <Experience {work} {language} />
