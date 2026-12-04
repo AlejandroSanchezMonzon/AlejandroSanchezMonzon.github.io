@@ -17,11 +17,16 @@ const text = copy[language]
     {text.downloadCv}
   </a>
   <div class="languages">
+    <span class="language-indicator" aria-hidden="true"></span>
     <a href={languagePaths.es} lang="es" hreflang="es" aria-label="Español" aria-current={language === "es" ? "page" : undefined}>ES</a>
     <a href={languagePaths.en} lang="en" hreflang="en" aria-label="English" aria-current={language === "en" ? "page" : undefined}>EN</a>
   </div>
   <button type="button" aria-label={text.theme} title={text.theme} aria-pressed="false" id="theme-toggle" hidden>
-    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <svg class="theme-sun" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+    </svg>
+    <svg class="theme-moon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M20.5 15.4A9 9 0 0 1 8.6 3.5a9 9 0 1 0 11.9 11.9Z" />
     </svg>
   </button>
@@ -75,7 +80,38 @@ const text = copy[language]
   }
 
   .languages {
-    display: inline-flex;
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 2px;
+    background: var(--surface);
+  }
+
+  .language-indicator {
+    position: absolute;
+    inset: 2px 50% 2px 2px;
+    border-radius: 4px;
+    background: var(--chip);
+    pointer-events: none;
+  }
+
+  .languages:has([lang="en"][aria-current]) .language-indicator {
+    transform: translateX(100%);
+  }
+
+  .languages a {
+    position: relative;
+    min-width: 34px;
+    min-height: 32px;
+  }
+
+  .languages a[aria-current] {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .languages a:hover {
+    color: var(--text);
   }
 
   a,
@@ -97,14 +133,13 @@ const text = copy[language]
     white-space: nowrap;
   }
 
-  a[aria-current],
   button[aria-pressed="true"] {
     background: var(--chip);
     color: var(--text);
     font-weight: 700;
   }
 
-  a:hover,
+  .download:hover,
   button:hover {
     background: var(--hover);
     color: var(--text);
@@ -121,7 +156,52 @@ const text = copy[language]
     cursor: pointer;
   }
 
-  button[hidden] {
+  button[hidden],
+  button[aria-pressed="true"] .theme-sun,
+  button[aria-pressed="false"] .theme-moon {
     display: none;
+  }
+</style>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+
+    :root {
+      view-transition-name: none;
+    }
+
+    .languages .language-indicator {
+      view-transition-name: portfolio-language-indicator;
+    }
+
+    .languages [lang="es"] {
+      view-transition-name: portfolio-language-es;
+    }
+
+    .languages [lang="en"] {
+      view-transition-name: portfolio-language-en;
+    }
+
+    ::view-transition {
+      pointer-events: none;
+    }
+
+    ::view-transition-group(portfolio-language-indicator) {
+      animation-duration: 180ms;
+      animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    ::view-transition-group(portfolio-language-es),
+    ::view-transition-group(portfolio-language-en),
+    ::view-transition-new(*) {
+      animation: none;
+    }
+
+    ::view-transition-old(*) {
+      display: none;
+    }
   }
 </style>
