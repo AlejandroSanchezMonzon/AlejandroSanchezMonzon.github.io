@@ -8,6 +8,11 @@ export const portfolios: Record<Language, Portfolio> = { es: spanish, en: englis
 
 export const languagePaths = { es: "/", en: "/en/" }
 
+export const cvPaths: Record<Language, string> = {
+  es: "/cv-alejandro-sanchez-monzon.pdf",
+  en: "/cv-alejandro-sanchez-monzon-en.pdf",
+}
+
 export const copy = {
   es: {
     title: "Portafolio de",
@@ -43,7 +48,7 @@ export const copy = {
     skills: "Skills",
     present: "Present",
     preferences: "Portfolio controls",
-    downloadCv: "Download CV (ES)",
+    downloadCv: "Download CV",
     theme: "Dark mode",
     view: (name: string) => `View ${name}`,
     email: (name: string, address: string) => `Email ${name} (${address})`,
