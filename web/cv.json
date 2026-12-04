@@ -163,13 +163,16 @@
   ],
   "skills": [
     {
-      "name": "Python",
+      "name": "Azure Data Factory",
       "level": "",
       "keywords": [
-        "Análisis de datos",
-        "Científico de datos",
-        "Ingeniero de datos"
+        "Ingeniería de datos"
       ]
+    },
+    {
+      "name": "Azure",
+      "level": "",
+      "keywords": []
     },
     {
       "name": "SQL",
@@ -187,17 +190,16 @@
       ]
     },
     {
-      "name": "Azure",
+      "name": "Python",
       "level": "",
-      "keywords": []
+      "keywords": [
+        "Análisis de datos",
+        "Científico de datos",
+        "Ingeniero de datos"
+      ]
     },
     {
-      "name": "Microsoft Fabric",
-      "level": "",
-      "keywords": []
-    },
-    {
-      "name": "Azure Data Factory",
+      "name": "Azure Synapse",
       "level": "",
       "keywords": [
         "Ingeniería de datos"
@@ -211,7 +213,7 @@
       ]
     },
     {
-      "name": "Azure Synapse",
+      "name": "Databricks",
       "level": "",
       "keywords": [
         "Ingeniería de datos"
@@ -232,11 +234,9 @@
       ]
     },
     {
-      "name": "Databricks",
+      "name": "Microsoft Fabric",
       "level": "",
-      "keywords": [
-        "Ingeniería de datos"
-      ]
+      "keywords": []
     },
     {
       "name": "Azure DevOps",
@@ -253,7 +253,21 @@
       ]
     },
     {
+      "name": "SQL Server",
+      "level": "",
+      "keywords": [
+        "Bases de datos"
+      ]
+    },
+    {
       "name": "Docker",
+      "level": "",
+      "keywords": [
+        "Backend"
+      ]
+    },
+    {
+      "name": ".NET",
       "level": "",
       "keywords": [
         "Backend"
@@ -268,14 +282,6 @@
       ]
     },
     {
-      "name": "Kotlin",
-      "level": "",
-      "keywords": [
-        "Desarrollo de Software",
-        "Backend"
-      ]
-    },
-    {
       "name": "Angular",
       "level": "",
       "keywords": [
@@ -283,17 +289,11 @@
       ]
     },
     {
-      "name": ".NET",
+      "name": "Kotlin",
       "level": "",
       "keywords": [
+        "Desarrollo de Software",
         "Backend"
-      ]
-    },
-    {
-      "name": "SQL Server",
-      "level": "",
-      "keywords": [
-        "Bases de datos"
       ]
     }
   ],

@@ -30,7 +30,7 @@ const text = copy[language]
     <Education {education} {language} />
     <Certifications title={text.certifications} {certificates} />
     <Projects {projects} {language} />
-    <Skills title={text.skills} {skills} />
+    <Skills title={text.skills} featuredLabel={text.featuredSkill} {skills} />
   </main>
 
   <KeyboardManager profiles={basics.profiles} {language} />

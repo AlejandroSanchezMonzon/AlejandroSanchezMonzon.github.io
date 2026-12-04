@@ -5,6 +5,7 @@ export type Language = "es" | "en"
 export type Portfolio = typeof spanish
 
 export const portfolios: Record<Language, Portfolio> = { es: spanish, en: english }
+export const featuredSkills = new Set(["Python", "SQL", "PySpark", "Azure", "Azure Data Factory"])
 
 export const languagePaths = { es: "/", en: "/en/" }
 
@@ -22,6 +23,7 @@ export const copy = {
     certifications: "Certificaciones",
     projects: "Proyectos",
     skills: "Habilidades",
+    featuredSkill: "Habilidad destacada",
     present: "Actual",
     preferences: "Opciones del portfolio",
     contact: "Contacto",
@@ -49,6 +51,7 @@ export const copy = {
     certifications: "Certifications",
     projects: "Projects",
     skills: "Skills",
+    featuredSkill: "Featured skill",
     present: "Present",
     preferences: "Portfolio controls",
     contact: "Contact",
