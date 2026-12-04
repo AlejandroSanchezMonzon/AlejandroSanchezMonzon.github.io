@@ -3,34 +3,41 @@ import { copy, cvPaths, languagePaths, type Language } from "@/portfolio"
 
 interface Props {
   language: Language
+  name: string
+  role: string
 }
 
-const { language } = Astro.props
+const { language, name, role } = Astro.props
 const text = copy[language]
 ---
 
-<div class="preferences no-print" role="group" aria-label={text.preferences}>
-  <a class="download" href={cvPaths[language]} download>
-    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
-    </svg>
-    <span data-language-scramble>{text.downloadCv}</span>
-  </a>
-  <div class="languages">
-    <span class="language-indicator" aria-hidden="true"></span>
-    <a href={languagePaths.es} lang="es" hreflang="es" aria-label="Español" aria-current={language === "es" ? "page" : undefined}>ES</a>
-    <a href={languagePaths.en} lang="en" hreflang="en" aria-label="English" aria-current={language === "en" ? "page" : undefined}>EN</a>
+<header class="preferences no-print">
+  <div class="bar">
+    <div class="identity"><strong>{name}</strong><span>{role}</span></div>
+    <div class="controls" role="group" aria-label={text.preferences}>
+      <a class="download" href={cvPaths[language]} download>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+        </svg>
+        <span data-language-scramble>{text.downloadCv}</span>
+      </a>
+      <div class="languages">
+        <span class="language-indicator" aria-hidden="true"></span>
+        <a href={languagePaths.es} lang="es" hreflang="es" aria-label="Español" aria-current={language === "es" ? "page" : undefined}>ES</a>
+        <a href={languagePaths.en} lang="en" hreflang="en" aria-label="English" aria-current={language === "en" ? "page" : undefined}>EN</a>
+      </div>
+      <button type="button" aria-label={text.theme} title={text.theme} aria-pressed="false" id="theme-toggle" hidden>
+        <svg class="theme-sun" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+        <svg class="theme-moon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.5 15.4A9 9 0 0 1 8.6 3.5a9 9 0 1 0 11.9 11.9Z" />
+        </svg>
+      </button>
+    </div>
   </div>
-  <button type="button" aria-label={text.theme} title={text.theme} aria-pressed="false" id="theme-toggle" hidden>
-    <svg class="theme-sun" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-    </svg>
-    <svg class="theme-moon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M20.5 15.4A9 9 0 0 1 8.6 3.5a9 9 0 1 0 11.9 11.9Z" />
-    </svg>
-  </button>
-</div>
+</header>
 
 <script>
   const root = document.documentElement
@@ -61,17 +68,150 @@ const text = copy[language]
   systemTheme.addEventListener("change", applyTheme)
   document.addEventListener("astro:after-swap", applyTheme)
   applyTheme()
+
+  let heroObserver: IntersectionObserver | undefined
+
+  function observeHero() {
+    heroObserver?.disconnect()
+    const header = document.querySelector<HTMLElement>(".preferences")
+    const hero = document.querySelector<HTMLElement>("[data-portfolio-hero]")
+    if (!header || !hero) return
+
+    const headerHeight = header.offsetHeight
+    header.toggleAttribute("data-scrolled", hero.getBoundingClientRect().bottom <= headerHeight)
+    heroObserver = new IntersectionObserver(([entry]) => {
+      header.toggleAttribute("data-scrolled", entry.boundingClientRect.bottom <= headerHeight)
+    }, { rootMargin: `-${headerHeight}px 0px 0px` })
+    heroObserver.observe(hero)
+  }
+
+  document.addEventListener("astro:after-swap", observeHero)
+  observeHero()
 </script>
 
 <style>
   .preferences {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
     max-width: 700px;
-    margin: 0 auto 1rem;
+    margin: 0 auto 0.5rem;
+  }
+
+  .bar {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.5rem;
     color: var(--muted);
     font-size: 0.75rem;
+  }
+
+  .bar::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 -0.75rem;
+    background: var(--surface);
+    pointer-events: none;
+  }
+
+  .preferences[data-scrolled] .bar::before {
+    box-shadow: 0 1px var(--border), 0 5px 14px rgb(0 0 0 / 12%);
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    .preferences[data-scrolled] .bar::before {
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(12px);
+    }
+  }
+
+  .identity {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5em;
+    visibility: hidden;
+    font: 0.8rem / 1.25 system-ui, sans-serif;
+  }
+
+  .preferences[data-scrolled] .identity {
+    visibility: visible;
+  }
+
+  .identity strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .identity span::before {
+    content: "·";
+    margin-inline-end: 0.5em;
+  }
+
+  .controls {
+    display: flex;
+    gap: 8px;
+    margin-inline-start: auto;
+  }
+
+  @media (width > 700px) {
+    .preferences {
+      max-width: none;
+      margin-inline: calc(-1 * var(--portfolio-gutter));
+      padding-inline: var(--portfolio-gutter);
+    }
+
+    .bar {
+      position: static;
+      isolation: auto;
+      max-width: 700px;
+      margin-inline: auto;
+    }
+
+    .bar::before {
+      inset-inline: 0;
+    }
+  }
+
+  @media (width <= 700px) {
+    .preferences {
+      min-height: calc(38px + 1rem);
+    }
+
+    .bar {
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .preferences[data-scrolled] .bar {
+      position: absolute;
+      inset: 0 0 auto;
+      padding-bottom: 0.65rem;
+    }
+
+    .preferences[data-scrolled] .bar::before {
+      border-radius: 0 0 0.75rem 0.75rem;
+    }
+
+    .identity {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: calc(100% + 1rem);
+      font-size: 0.72rem;
+    }
+
+    .preferences[data-scrolled] .identity {
+      display: flex;
+    }
+
+    .preferences[data-scrolled] .controls {
+      margin-inline-start: 0;
+    }
   }
 
   .languages,
@@ -168,6 +308,12 @@ const text = copy[language]
 <style is:global>
   :root {
     view-transition-name: none;
+  }
+
+  @media screen {
+    html {
+      scroll-padding-top: 6rem;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

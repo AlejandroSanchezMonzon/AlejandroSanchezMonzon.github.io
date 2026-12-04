@@ -23,7 +23,7 @@ const text = copy[language]
 
 <Layout title={`${text.title} ${name} - ${label}`} {basics} {language}>
   <main>
-    <Preferences {language} />
+    <Preferences {language} {name} role={work[0]?.position ?? label} />
     <Hero {basics} {language} />
     <About title={text.about} {summary} />
     <Experience {work} {language} />
@@ -121,14 +121,15 @@ const text = copy[language]
 
 <style>
   main {
-    padding: 2rem 4rem 4rem;
+    --portfolio-gutter: 4rem;
+    padding: 1.5rem var(--portfolio-gutter) 4rem;
     margin: auto;
     width: 100%;
   }
 
   @media (width <= 700px) {
     main {
-      padding: 1.5rem 2rem 2rem;
+      padding: 1rem 2rem 2rem;
     }
   }
 
