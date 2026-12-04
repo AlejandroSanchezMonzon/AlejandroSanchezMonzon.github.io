@@ -10,6 +10,12 @@ interface Props {
 
 const { work, language } = Astro.props
 const text = copy[language]
+
+const companyLogos: Record<string, { src: string; monochrome?: boolean; markAtStart?: boolean }> = {
+  "Capgemini": { src: "/employers/capgemini.svg", monochrome: true },
+  "VML The Cocktail": { src: "/employers/vml-the-cocktail.png", monochrome: true, markAtStart: true },
+  "Hogrefe TEA Ediciones": { src: "/employers/hogrefe-tea.svg" },
+}
 ---
 
 <Section title={text.experience}>
@@ -17,9 +23,8 @@ const text = copy[language]
     {
       work.map(({ name, startDate, endDate, position, summary, url }) => {
         const startYear = new Date(startDate).getFullYear();
-        const endYear =
-          endDate != null ? new Date(endDate).getFullYear() : text.present;
-        const years = `${startYear} - ${endYear}`;
+        const endYear = endDate != null ? new Date(endDate).getFullYear() : null;
+        const logo = companyLogos[name];
 
         return (
           <li>
@@ -28,13 +33,23 @@ const text = copy[language]
                 <div>
                   <h3>
                     <a href={url} title={text.view(name)} target="_blank" rel="noopener noreferrer">
+                      {logo && (
+                        <img
+                          class:list={["company-logo no-print", { monochrome: logo.monochrome, "mark-at-start": logo.markAtStart }]}
+                          src={logo.src}
+                          alt=""
+                          width="18"
+                          height="18"
+                          decoding="async"
+                        />
+                      )}
                       {name}
                     </a>
                   </h3>
                   <h4>{position}</h4>
                 </div>
 
-                <time>{years}</time>
+                <time>{startYear} - {endYear ?? <span class="present">{text.present}</span>}</time>
               </header>
 
               <footer>
@@ -61,11 +76,28 @@ const text = copy[language]
   }
 
   article a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     color: var(--text);
   }
 
   article a:hover {
     text-decoration: underline;
+  }
+
+  .company-logo {
+    flex: none;
+    object-fit: contain;
+  }
+
+  .mark-at-start {
+    object-fit: cover;
+    object-position: left;
+  }
+
+  :global(html[data-theme="dark"]) .monochrome {
+    filter: brightness(0) invert(1);
   }
 
   article h4 {
@@ -94,6 +126,10 @@ const text = copy[language]
     article h4 {
       color: var(--text);
       font-weight: 600;
+    }
+
+    .present {
+      color: var(--contact-accent);
     }
   }
 
