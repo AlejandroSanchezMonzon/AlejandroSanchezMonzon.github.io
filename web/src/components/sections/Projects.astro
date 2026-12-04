@@ -19,6 +19,8 @@ const text = copy[language]
     {
       projects.map(
         ({ url, description, highlights, name, isActive, github }) => {
+          const projectLinksToSource = github === url
+
           return (
             <li>
               <article>
@@ -26,9 +28,12 @@ const text = copy[language]
                   <h3>
                     <a href={url} target="_blank" rel="noopener noreferrer" title={text.project(name)}>
                       {name}
+                      {projectLinksToSource && (
+                        <span class="github-code-link" aria-hidden="true"><GitHub /></span>
+                      )}
                     </a>
-                    {isActive && <span>•</span>}
-                    {github && github !== url && (
+                    {isActive && <span class="active-project">•</span>}
+                    {github && !projectLinksToSource && (
                       <a
                         class="github-code-link"
                         href={github}
@@ -97,7 +102,7 @@ const text = copy[language]
     margin-bottom: 4px;
   }
 
-  article h3 span {
+  .active-project {
     color: rgb(0, 188, 47);
     animation-name: flicker;
     animation-duration: 3s;
@@ -164,7 +169,7 @@ const text = copy[language]
   }
 
   @media print {
-    article h3 span {
+    .active-project {
       animation-name: none;
     }
   }
