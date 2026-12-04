@@ -16,7 +16,9 @@ const text = copy[language]
   <div class="bar">
     <div class="identity"><strong>{basics.name}</strong><span>{role}</span></div>
     <div class="controls" role="group" aria-label={text.preferences}>
-      <div class="quick-links"><ContactLinks {basics} {language} /></div>
+      <div class="quick-links" inert>
+        <div class="quick-link-items"><ContactLinks {basics} {language} /></div>
+      </div>
       <details class="contact-menu">
         <summary>{text.contact}</summary>
         <div class="contact-panel"><ContactLinks {basics} {language} labeled /></div>
@@ -95,14 +97,20 @@ const text = copy[language]
     heroObserver?.disconnect()
     const header = document.querySelector<HTMLElement>(".preferences")
     const hero = document.querySelector<HTMLElement>("[data-portfolio-hero]")
-    if (!header || !hero) return
+    const quickLinks = header?.querySelector<HTMLElement>(".quick-links")
+    if (!header || !hero || !quickLinks) return
 
     const headerHeight = header.offsetHeight
-    header.toggleAttribute("data-scrolled", hero.getBoundingClientRect().bottom <= headerHeight)
-    heroObserver = new IntersectionObserver(([entry]) => {
-      const scrolled = entry.boundingClientRect.bottom <= headerHeight
+    const updateScrolled = (heroBottom: number) => {
+      const scrolled = heroBottom <= headerHeight
       header.toggleAttribute("data-scrolled", scrolled)
+      quickLinks.inert = !scrolled
       if (!scrolled) header.querySelector(".contact-menu[open]")?.removeAttribute("open")
+    }
+
+    updateScrolled(hero.getBoundingClientRect().bottom)
+    heroObserver = new IntersectionObserver(([entry]) => {
+      updateScrolled(entry.boundingClientRect.bottom)
     }, { rootMargin: `-${headerHeight}px 0px 0px` })
     heroObserver.observe(hero)
   }
@@ -183,8 +191,6 @@ const text = copy[language]
   .quick-links {
     --contact-link-size: 36px;
     display: none;
-    align-items: center;
-    gap: 4px;
   }
 
   .contact-menu {
@@ -237,21 +243,9 @@ const text = copy[language]
     box-shadow: 0 5px 14px rgb(0 0 0 / 12%);
   }
 
-  .preferences[data-scrolled] .controls {
-    gap: 6px;
-  }
-
-  .preferences[data-scrolled] .quick-links {
-    display: flex;
-  }
-
   .preferences[data-scrolled] .download {
     justify-content: center;
     padding-inline: 0;
-  }
-
-  .preferences[data-scrolled] .download span {
-    display: none;
   }
 
   @media (700px < width <= 780px) {
@@ -280,6 +274,87 @@ const text = copy[language]
 
     .bar::before {
       inset-inline: 0;
+    }
+
+    .controls {
+      --controls-duration: 200ms;
+      --controls-ease: cubic-bezier(0.23, 1, 0.32, 1);
+      flex-shrink: 0;
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: minmax(0, 0fr);
+      margin-inline-end: -8px;
+      opacity: 0;
+      transform: translateX(6px);
+    }
+
+    .quick-link-items {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      min-width: 0;
+      overflow: clip;
+      overflow-clip-margin: 4px;
+    }
+
+    .quick-link-items :global(a) {
+      flex-shrink: 0;
+    }
+
+    .preferences[data-scrolled] .quick-links {
+      grid-template-columns: minmax(0, 1fr);
+      margin-inline-end: 0;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .controls .download {
+      display: grid;
+      grid-template-columns: 17px minmax(0, 1fr);
+    }
+
+    .download > span {
+      justify-self: stretch;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .preferences[data-scrolled] .download {
+      grid-template-columns: 17px minmax(0, 0fr);
+      gap: 0;
+    }
+
+    .preferences[data-scrolled] .download > span {
+      opacity: 0;
+    }
+  }
+
+  @media (width > 700px) and (prefers-reduced-motion: no-preference) {
+    .quick-links {
+      transition:
+        grid-template-columns var(--controls-duration) var(--controls-ease),
+        margin-inline-end var(--controls-duration) var(--controls-ease),
+        opacity var(--controls-duration) ease-out,
+        transform var(--controls-duration) var(--controls-ease);
+    }
+
+    .controls .download {
+      transition:
+        grid-template-columns var(--controls-duration) var(--controls-ease),
+        gap var(--controls-duration) var(--controls-ease),
+        padding-inline var(--controls-duration) var(--controls-ease);
+    }
+
+    .download > span {
+      transition: opacity 95ms ease-out 45ms;
+    }
+
+    .preferences[data-scrolled] .download > span {
+      transition-duration: 65ms;
+      transition-delay: 0ms;
     }
   }
 
@@ -320,7 +395,7 @@ const text = copy[language]
       margin-inline-start: 0;
     }
 
-    .preferences[data-scrolled] .quick-links {
+    .preferences[data-scrolled] .download > span {
       display: none;
     }
 
