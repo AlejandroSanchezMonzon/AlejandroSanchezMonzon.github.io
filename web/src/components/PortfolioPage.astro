@@ -121,7 +121,6 @@ const text = copy[language]
 
 <style>
   main {
-    --portfolio-gutter: 4rem;
     padding: 1.5rem var(--portfolio-gutter) 4rem;
     margin: auto;
     width: 100%;
@@ -129,7 +128,13 @@ const text = copy[language]
 
   @media (width <= 700px) {
     main {
-      padding: 1rem 2rem 2rem;
+      padding: 1rem var(--portfolio-gutter) 2rem;
+    }
+  }
+
+  @media screen {
+    main {
+      padding-bottom: 0;
     }
   }
 

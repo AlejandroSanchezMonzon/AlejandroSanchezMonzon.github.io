@@ -64,29 +64,14 @@ const profilesInfo = profiles.map(({ network, url }) => {
 })
 ---
 
-<footer id="normal-footer" class="no-print">
-  <span data-language-scramble>{text.commandHint}</span>
+<footer class="shortcut-footer no-print">
+  <div class="footer-controls">
+    <button id="footer-button" type="button" aria-controls="hotkeypad" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K">
+      <span data-language-scramble>{text.shortcuts}</span>
+      <kbd aria-hidden="true">Ctrl/⌘ K</kbd>
+    </button>
+  </div>
 </footer>
-
-<button id="footer-button" type="button" class="no-print" aria-label={text.commandSearch}>
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    class="icon icon-tabler icon-tabler-command"
-    width="32"
-    height="32"
-    viewBox="0 0 24 24"
-    stroke-width="1.5"
-    stroke="currentColor"
-    fill="none"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  >
-    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-    <path
-      d="M7 9a2 2 0 1 1 2 -2v10a2 2 0 1 1 -2 -2h10a2 2 0 1 1 -2 2v-10a2 2 0 1 1 2 2h-10"
-    ></path>
-  </svg>
-</button>
 
 <div id="hotkeypad" class="no-print" transition:persist="portfolio-command-palette"></div>
 <div
@@ -173,86 +158,79 @@ const profilesInfo = profiles.map(({ network, url }) => {
     }
     const actionsHeading = hotkeypad.instance.querySelector('[data-hotkey="ctrl+P"]')?.closest("[data-section]")?.querySelector("h4")
     if (actionsHeading && actions) actionsHeading.textContent = actions
+
+    document.getElementById("footer-button")?.setAttribute("aria-expanded", String(hotkeypad.instance.style.visibility === "visible"))
   }
 
   document.addEventListener("astro:after-swap", localizePalette)
   localizePalette()
 
-  document.addEventListener("click", (click) => {
-    if (!(click.target instanceof Element) || !click.target.closest("#footer-button")) return
-    var event = new KeyboardEvent("keydown", {
-      key: "K",
-      code: "KeyK",
-      keyCode: 75,
-      which: 75,
-      ctrlKey: true,
-      altKey: false,
-      shiftKey: false,
-      metaKey: false
-    })
+  let returnFocus: HTMLElement | null = null
 
-    document.dispatchEvent(event)
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return
+    const button = event.target.closest<HTMLButtonElement>("#footer-button")
+    if (!button) return
+    button.focus({ preventScroll: true })
+    hotkeypad.open()
+  })
+
+  window.addEventListener("hotkeypad:open", () => {
+    returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    document.getElementById("footer-button")?.setAttribute("aria-expanded", "true")
+  })
+
+  window.addEventListener("hotkeypad:close", () => {
+    document.getElementById("footer-button")?.setAttribute("aria-expanded", "false")
+    returnFocus?.focus({ preventScroll: true })
+    returnFocus = null
   })
 </script>
 
 <style>
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
+  .shortcut-footer {
+    padding: 0 var(--portfolio-gutter) 1.5rem;
   }
 
-  @media (min-width: 601px) {
-    #normal-footer {
-      display: block;
-    }
-
-    #footer-button {
-      display: none;
-    }
-  }
-
-  @media (max-width: 600px) {
-    #normal-footer {
-      display: none;
-    }
-
-    #footer-button {
-      background: var(--surface);
-      color: var(--icon);
-      padding: 0;
-      position: fixed;
-      border: 1px solid var(--border);
-      right: 10px;
-      bottom: 10px;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-  }
-
-  footer {
-    background: var(--footer);
+  .footer-controls {
+    display: flex;
+    justify-content: flex-end;
+    max-width: 700px;
+    margin-inline: auto;
+    padding-top: 0.65rem;
     border-top: 1px solid var(--border);
-    position: fixed;
-    bottom: 0px;
-    width: 100%;
-    padding-block: 8px;
-    text-align: center;
-    font-size: 0.85rem;
+  }
 
-    view-timeline-name: --revealing;
-    view-timeline-axis: block;
+  #footer-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 36px;
+    padding-inline: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--muted);
+    font: 600 0.75rem / 1.2 var(--sans-font);
+    cursor: pointer;
+  }
 
-    animation: linear 0.3s fadeIn;
-    animation-timeline: --revealing;
-    animation-range: entry 100% cover 10%;
+  #footer-button:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+
+  kbd {
+    padding: 0.2rem 0.3rem;
+    border-radius: 4px;
+    background: var(--chip);
+    font-size: 0.65rem;
+    font-weight: 400;
+  }
+
+  @media (pointer: coarse) {
+    kbd {
+      display: none;
+    }
   }
 </style>
