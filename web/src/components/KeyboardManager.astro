@@ -65,7 +65,7 @@ const profilesInfo = profiles.map(({ network, url }) => {
 ---
 
 <footer id="normal-footer" class="no-print">
-  {text.commandHint}
+  <span data-language-scramble>{text.commandHint}</span>
 </footer>
 
 <button id="footer-button" type="button" class="no-print" aria-label={text.commandSearch}>
@@ -88,9 +88,10 @@ const profilesInfo = profiles.map(({ network, url }) => {
   </svg>
 </button>
 
+<div id="hotkeypad" class="no-print" transition:persist="portfolio-command-palette"></div>
 <div
-  id="hotkeypad"
-  class="no-print"
+  id="command-translations"
+  hidden
   data-placeholder={text.commandSearch}
   data-print={text.print}
   data-actions={text.actions}
@@ -113,16 +114,8 @@ const profilesInfo = profiles.map(({ network, url }) => {
   import HotKeyPad from "hotkeypad"
 
   const hotkeypad = new HotKeyPad()
-  const { info = "[]", print, actions, legend = "[]" } = hotkeypad.instance.dataset
+  const { info = "[]", print, actions } = translations()
   const parsedInfo = JSON.parse(info) as Info[]
-
-  // HotKeyPad localizes its search input but supplies its own footer text.
-  const legendLabels = JSON.parse(legend) as string[]
-  hotkeypad.instance.querySelectorAll("footer p").forEach((item, index) => {
-    if (item.lastChild?.nodeType === Node.TEXT_NODE && legendLabels[index]) {
-      item.lastChild.textContent = legendLabels[index]
-    }
-  })
 
   const data = parsedInfo.map(
     ({ url, hotkey, icon, id, section, title }) => {
@@ -154,8 +147,39 @@ const profilesInfo = profiles.map(({ network, url }) => {
     ...data
   ])
 
-  const footerButton = document.getElementById("footer-button")
-  footerButton?.addEventListener("click", () => {
+  function translations() {
+    return document.getElementById("command-translations")?.dataset ?? {}
+  }
+
+  function localizePalette() {
+    const { placeholder = "Search commands", print, actions, info = "[]", legend = "[]" } = translations()
+    const commands = [{ hotkey: "ctrl+P", title: print }, ...JSON.parse(info) as Info[]]
+    const input = hotkeypad.instance.querySelector("input")
+    if (input) {
+      input.placeholder = placeholder
+      input.setAttribute("aria-label", placeholder)
+    }
+
+    // Keep one HotKeyPad instance: setCommands attaches new listeners on each call.
+    const legendLabels = JSON.parse(legend) as string[]
+    hotkeypad.instance.querySelectorAll("footer p").forEach((item, index) => {
+      if (item.lastChild?.nodeType === Node.TEXT_NODE && legendLabels[index]) {
+        item.lastChild.textContent = legendLabels[index]
+      }
+    })
+    for (const { hotkey, title } of commands) {
+      const label = hotkeypad.instance.querySelector(`[data-hotkey="${hotkey}"] p`)
+      if (label && title) label.textContent = title
+    }
+    const actionsHeading = hotkeypad.instance.querySelector('[data-hotkey="ctrl+P"]')?.closest("[data-section]")?.querySelector("h4")
+    if (actionsHeading && actions) actionsHeading.textContent = actions
+  }
+
+  document.addEventListener("astro:after-swap", localizePalette)
+  localizePalette()
+
+  document.addEventListener("click", (click) => {
+    if (!(click.target instanceof Element) || !click.target.closest("#footer-button")) return
     var event = new KeyboardEvent("keydown", {
       key: "K",
       code: "KeyK",

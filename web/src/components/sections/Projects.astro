@@ -27,7 +27,7 @@ const text = copy[language]
                 <header>
                   <h3>
                     <a href={url} target="_blank" rel="noopener noreferrer" title={text.project(name)}>
-                      {name}
+                      <span class="project-name" data-language-scramble>{name}</span>
                       {projectLinksToSource && (
                         <span class="github-code-link" aria-hidden="true"><GitHub /></span>
                       )}
@@ -94,6 +94,10 @@ const text = copy[language]
 
   article a:hover {
     text-decoration: underline;
+  }
+
+  .project-name {
+    display: inline-block;
   }
 
   article p {

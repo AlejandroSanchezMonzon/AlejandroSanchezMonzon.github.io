@@ -14,7 +14,7 @@ const text = copy[language]
     <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
     </svg>
-    {text.downloadCv}
+    <span data-language-scramble>{text.downloadCv}</span>
   </a>
   <div class="languages">
     <span class="language-indicator" aria-hidden="true"></span>
@@ -33,7 +33,6 @@ const text = copy[language]
 </div>
 
 <script>
-  const toggle = document.getElementById("theme-toggle") as HTMLButtonElement
   const root = document.documentElement
   const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
 
@@ -45,10 +44,13 @@ const text = copy[language]
   function applyTheme() {
     const dark = selectedTheme === "dark" || (selectedTheme !== "light" && systemTheme.matches)
     root.dataset.theme = dark ? "dark" : "light"
-    toggle.setAttribute("aria-pressed", String(dark))
+    const toggle = document.querySelector<HTMLButtonElement>("#theme-toggle")
+    toggle?.setAttribute("aria-pressed", String(dark))
+    if (toggle) toggle.hidden = false
   }
 
-  toggle.addEventListener("click", () => {
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest("#theme-toggle")) return
     selectedTheme = root.dataset.theme === "dark" ? "light" : "dark"
     try {
       localStorage.setItem("portfolio-theme", selectedTheme)
@@ -57,8 +59,8 @@ const text = copy[language]
   })
 
   systemTheme.addEventListener("change", applyTheme)
+  document.addEventListener("astro:after-swap", applyTheme)
   applyTheme()
-  toggle.hidden = false
 </script>
 
 <style>
@@ -164,15 +166,11 @@ const text = copy[language]
 </style>
 
 <style is:global>
+  :root {
+    view-transition-name: none;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    @view-transition {
-      navigation: auto;
-    }
-
-    :root {
-      view-transition-name: none;
-    }
-
     .languages .language-indicator {
       view-transition-name: portfolio-language-indicator;
     }

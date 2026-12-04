@@ -38,7 +38,7 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ")
       <h2>{label}</h2>
       <span>
         <WorldMap />
-        {city}, {region}
+        <span data-language-scramble>{city}, {region}</span>
       </span>
       <footer class="print">
         {printInfo}
@@ -126,7 +126,7 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ")
     border-radius: 16px;
   }
 
-  span {
+  .info > span {
     color: var(--body);
     display: flex;
     align-items: center;

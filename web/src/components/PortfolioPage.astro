@@ -36,6 +36,89 @@ const text = copy[language]
   <KeyboardManager profiles={basics.profiles} {language} />
 </Layout>
 
+<script>
+  import { isTransitionBeforeSwapEvent } from "astro:transitions/client"
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+  const languageText = () => [...document.querySelectorAll<HTMLElement>(
+    "main :is(h1, h2, h3:not(:has(a)), h4, p, time), [data-language-scramble]"
+  )]
+  let stopScramble = () => {}
+
+  document.addEventListener("astro:before-swap", (event) => {
+    if (!isTransitionBeforeSwapEvent(event)) return
+
+    stopScramble()
+    const language = event.newDocument.documentElement.lang
+    if (language === document.documentElement.lang) return
+
+    const currentText = languageText().map((element) => element.textContent?.trim())
+    const restoreFocus = event.sourceElement === document.activeElement
+
+    document.addEventListener("astro:after-swap", () => {
+      if (restoreFocus) {
+        document.querySelector<HTMLElement>(".languages [aria-current]")?.focus({ preventScroll: true })
+      }
+      if (reducedMotion.matches) return
+
+      const visibleChanges = languageText().flatMap((element, index) => {
+        const text = element.textContent?.trim()
+        const { top, bottom, height } = element.getBoundingClientRect()
+        if (!text || text === currentText[index] || !height || top >= window.innerHeight || bottom <= 0) return []
+
+        const original = document.createElement("span")
+        original.className = "language-scramble-original"
+        original.append(...element.childNodes)
+        const overlay = document.createElement("span")
+        overlay.className = "language-scramble-overlay"
+        overlay.setAttribute("aria-hidden", "true")
+        element.append(original, overlay)
+        return [{ original, overlay, characters: Array.from(text) }]
+      })
+      if (!visibleChanges.length) return
+
+      const duration = 240
+      const start = performance.now()
+      let frame = 0
+      let lastStep = -1
+
+      stopScramble = () => {
+        cancelAnimationFrame(frame)
+        for (const { original, overlay } of visibleChanges) {
+          original.replaceWith(...original.childNodes)
+          overlay.remove()
+        }
+        stopScramble = () => {}
+      }
+
+      function draw(now: number) {
+        const progress = (now - start) / duration
+        if (progress >= 1 || reducedMotion.matches) {
+          stopScramble()
+          return
+        }
+
+        const step = Math.floor(progress * 8)
+        if (step !== lastStep) {
+          for (const { overlay, characters } of visibleChanges) {
+            const revealed = Math.floor(characters.length * progress)
+            overlay.textContent = characters.map((character, index) => {
+              if (index < revealed || !/\p{L}/u.test(character)) return character
+              const substitute = letters[Math.floor(Math.random() * letters.length)]
+              return character === character.toLowerCase() ? substitute.toLowerCase() : substitute
+            }).join("")
+          }
+          lastStep = step
+        }
+        frame = requestAnimationFrame(draw)
+      }
+
+      draw(start)
+    }, { once: true })
+  })
+</script>
+
 <style>
   main {
     padding: 2rem 4rem 4rem;
@@ -52,6 +135,32 @@ const text = copy[language]
   @media print {
     main {
       padding-top: 2rem;
+    }
+  }
+</style>
+
+<style is:global>
+  @media screen {
+    :has(> .language-scramble-overlay) {
+      position: relative;
+    }
+
+    .language-scramble-original {
+      opacity: 0;
+    }
+
+    .language-scramble-overlay {
+      position: absolute;
+      inset: 0;
+      overflow: clip;
+      pointer-events: none;
+      user-select: none;
+    }
+  }
+
+  @media print {
+    .language-scramble-overlay {
+      display: none;
     }
   }
 </style>
