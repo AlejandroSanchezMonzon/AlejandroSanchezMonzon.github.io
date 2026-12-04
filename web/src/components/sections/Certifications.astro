@@ -41,6 +41,16 @@ const { title, certificates } = Astro.props
     font-weight: 600;
   }
 
+  @media screen {
+    span {
+      justify-self: start;
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      background: var(--chip);
+      white-space: nowrap;
+    }
+  }
+
   a {
     color: var(--text);
     text-decoration: underline;

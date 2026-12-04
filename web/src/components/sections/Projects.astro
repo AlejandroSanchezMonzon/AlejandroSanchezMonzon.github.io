@@ -17,47 +17,42 @@ const text = copy[language]
 <Section title={text.projects}>
   <ul>
     {
-      projects.map(
-        ({ url, description, highlights, name, isActive, github }) => {
-          const projectLinksToSource = github === url
-
-          return (
-            <li>
-              <article>
-                <header>
-                  <h3>
-                    <a href={url} target="_blank" rel="noopener noreferrer" title={text.project(name)}>
-                      <span class="project-name" data-language-scramble>{name}</span>
-                      {projectLinksToSource && (
-                        <span class="github-code-link" aria-hidden="true"><GitHub /></span>
-                      )}
-                    </a>
-                    {isActive && <span class="active-project">•</span>}
-                    {github && !projectLinksToSource && (
-                      <a
-                        class="github-code-link"
-                        href={github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={text.source(name)}
-                        title={text.source(name)}
-                      >
-                        <GitHub />
-                      </a>
-                    )}
-                  </h3>
-                  <p>{description}</p>
-                </header>
-                <footer>
+      projects.map(({ url, description, highlights, name, isActive, github }) => (
+        <li>
+          <article>
+            <header>
+              <h3>
+                <a href={url} target="_blank" rel="noopener noreferrer" title={text.project(name)}>
+                  <span class="project-name" data-language-scramble>{name}</span>
+                </a>
+                {isActive && <span class="active-project">•</span>}
+              </h3>
+              <p>{description}</p>
+            </header>
+            <footer>
+              {highlights.length > 0 && (
+                <div class="project-tags">
                   {highlights.map((highlight) => (
                     <span><TechnologyIcon name={highlight} /> {highlight}</span>
                   ))}
-                </footer>
-              </article>
-            </li>
-          )
-        }
-      )
+                </div>
+              )}
+              {github && (
+                <a
+                  class="source-link no-print"
+                  href={github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={text.source(name)}
+                >
+                  <span class="source-icon" aria-hidden="true"><GitHub /></span>
+                  <span data-language-scramble>{text.sourceLink}</span>
+                </a>
+              )}
+            </footer>
+          </article>
+        </li>
+      ))
     }
   </ul>
 </Section>
@@ -88,7 +83,7 @@ const text = copy[language]
     margin-bottom: 4px;
   }
 
-  article a {
+  h3 a {
     color: var(--text);
   }
 
@@ -122,13 +117,17 @@ const text = copy[language]
   }
 
   footer {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .project-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
-    font-size: 0.6rem;
   }
 
-  footer > span {
+  .project-tags > span {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -140,13 +139,30 @@ const text = copy[language]
     padding: 0.2rem 0.6rem;
   }
 
-  footer span :global(svg) {
+  .project-tags :global(svg) {
     width: 12px;
     height: 12px;
   }
 
-  .github-code-link {
-    margin-left: 5px;
+  .source-link {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 0.4rem;
+    min-height: 28px;
+    color: var(--contact-accent);
+    font: 600 0.8rem / 1.25 var(--sans-font);
+    text-underline-offset: 3px;
+  }
+
+  .source-icon {
+    display: inline-flex;
+  }
+
+  @media screen {
+    .project-tags > span {
+      font-size: 0.7rem;
+    }
   }
 
   @keyframes flicker {
