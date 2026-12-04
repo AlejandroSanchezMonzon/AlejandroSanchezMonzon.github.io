@@ -38,7 +38,7 @@ const text = copy[language]
               </header>
 
               <footer>
-                <p>{summary}</p>
+                <p class="prose">{summary}</p>
               </footer>
             </article>
           </li>
@@ -84,6 +84,17 @@ const text = copy[language]
     color: var(--muted);
     font-size: 0.85rem;
     min-width: 102px;
+  }
+
+  @media screen {
+    article a {
+      color: var(--secondary);
+    }
+
+    article h4 {
+      color: var(--text);
+      font-weight: 600;
+    }
   }
 
   @media (width <= 700px) {
